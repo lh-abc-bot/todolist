@@ -1,3 +1,4 @@
+require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
 const mysql = require('mysql2/promise')
@@ -7,10 +8,10 @@ app.use(cors())
 app.use(express.json())
 
 const pool = mysql.createPool({
-  host: 'localhost',
-  user: 'root',
-  password: 'root',
-  database: 'todolist'
+  host: process.env.MYSQL_HOST || 'localhost',
+  user: process.env.MYSQL_USER || 'root',
+  password: process.env.MYSQL_ROOT_PASSWORD || 'root',
+  database: process.env.MYSQL_DATABASE || 'todolist'
 })
 
 // 获取列表
